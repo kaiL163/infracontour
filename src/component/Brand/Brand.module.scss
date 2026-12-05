@@ -1,0 +1,46 @@
+.brand {
+  --logo-size: 2.25rem;
+  --logo-radius: 0.625rem;
+  --name-size: 1.1875rem;
+  --description-size: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.compact {
+  --logo-size: 2.125rem;
+  --logo-radius: 0.5625rem;
+  --name-size: 1.125rem;
+  --description-size: 0.6875rem;
+}
+
+.logo {
+  display: grid;
+  flex: 0 0 var(--logo-size);
+  place-items: center;
+  height: var(--logo-size);
+  border-radius: var(--logo-radius);
+  background-color: $bright-red;
+
+  &::before {
+    content: "";
+    width: 61.111%;
+    height: 38.889%;
+    background-color: $white;
+    clip-path: polygon(0 90%, 32% 5%, 53% 54%, 70% 22%, 100% 89%, 89% 98%, 69% 50%, 52% 82%, 34% 34%, 10% 100%);
+  }
+}
+
+.name {
+  color: #141414;
+  font-size: var(--name-size);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.description {
+  color: #4b5563;
+  font-size: var(--description-size);
+  line-height: 1.4;
+}

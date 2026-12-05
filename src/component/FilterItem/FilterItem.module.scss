@@ -1,0 +1,45 @@
+.container {
+    background-color: $white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 43px;
+    cursor: pointer;
+
+    :global(.MuiSwitch-root) {
+        flex-shrink: 0;
+    }
+}
+
+.name {
+    &__container {
+        width: 100%;
+        display: flex;
+        gap: 14px;
+        align-items: center;
+    }
+
+    &__icon {
+        display: grid;
+        place-items: center;
+        flex: 0 0 34px;
+        width: 34px;
+        height: 34px;
+    }
+
+    &__img {
+        display: block;
+        width: 30px;
+        height: 30px;
+        object-fit: contain;
+    }
+
+    &__text {
+        text-align: start;
+        font-size: 15px;
+        line-height: 1.2;
+    }
+}

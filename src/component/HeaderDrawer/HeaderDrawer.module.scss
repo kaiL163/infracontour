@@ -1,0 +1,43 @@
+.container {
+    background-color: $white;
+    width: 310px;
+    box-sizing: border-box;
+    border-radius: 0px 20px 20px 0px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 510;
+    display: flex;
+    padding: 25px;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.button {
+    padding: 0;
+    border: none;
+    background-color: transparent;
+    outline: none;
+
+    &:focus {
+        outline: none;
+    }
+
+    .open, .close, .back {
+        stroke: #455D70;
+        fill: #455D70;
+        transition: stroke, fill 0.3s linear;
+        display: none;
+
+        &__active {
+            display: block;
+        }
+    }
+
+    &:hover {
+        .open, .close, .back {
+            stroke: $bright-red;
+            fill: $bright-red;
+        }
+    }
+}
