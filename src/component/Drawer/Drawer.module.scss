@@ -1,3 +1,5 @@
+@use 'sass:color';
+
 .container {
     background-color: $white;
     width: 310px;
@@ -189,7 +191,7 @@
         transition: background-color 0.3s linear;
 
         &:hover {
-            background-color: darken($bright-red, 10%);
+            background-color: color.adjust($bright-red, $lightness: -10%);
         }
 
         svg {

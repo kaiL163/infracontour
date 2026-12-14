@@ -2,7 +2,7 @@ import style from './FilterItem.module.scss';
 import { styled } from '@mui/material/styles';
 import Switch from '@mui/material/Switch';
 
-const IOSSwitch = styled((props) => (
+export const IOSSwitch = styled((props) => (
   <Switch focusVisibleClassName=".Mui-focusVisible" disableRipple {...props} />
 ))(({ theme }) => ({
   width: 42,

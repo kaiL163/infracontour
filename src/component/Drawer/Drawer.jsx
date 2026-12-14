@@ -42,7 +42,7 @@ const objectLayers = [
   { key: 'mounds', name: 'Насыпи', icon: moundIcon },
 ];
 
-const Drawer = ({ isDrawerActive, drawerType, visibleLayers, onToggleLayer, currentMarker, onSearch, searchResults, onSearchResultClick, onSearchClear }) => {
+const Drawer = ({ isDrawerActive, drawerType, visibleLayers, onToggleLayer, currentMarker, onSearch, searchResults, onSearchResultClick, onSearchClear, onCreateIncident }) => {
   const [searchQuery, setSearchQuery] = useState('');
   const [sidebarLayers, setSidebarLayers] = useState({
     speed: true,
@@ -50,11 +50,14 @@ const Drawer = ({ isDrawerActive, drawerType, visibleLayers, onToggleLayer, curr
     planned: true,
     unplanned: true,
     schedule: false,
-    incidents: true,
     bases: true,
   });
 
   const handleToggleSidebarLayer = (key, isVisible) => {
+    if (key === 'incidents') {
+      onToggleLayer(key, isVisible);
+      return;
+    }
     setSidebarLayers(prev => ({ ...prev, [key]: isVisible }));
   };
 
@@ -167,7 +170,7 @@ const Drawer = ({ isDrawerActive, drawerType, visibleLayers, onToggleLayer, curr
                   imageIcon={icon}
                   name={name}
                   layerKey={key}
-                  isVisible={sidebarLayers[key]}
+                  isVisible={key === 'incidents' ? visibleLayers.incidents : sidebarLayers[key]}
                   onToggle={handleToggleSidebarLayer}
                 />
               ))}
@@ -196,7 +199,7 @@ const Drawer = ({ isDrawerActive, drawerType, visibleLayers, onToggleLayer, curr
           </div>
 
           <div className={style.wrapper__footer}>
-            <button type="button" className={style.button__add}>+ Создать инцидент</button>
+            <button type="button" className={style.button__add} onClick={onCreateIncident}>+ Создать инцидент</button>
             <div className={style.user}>
               <div className={style.user__info}>
                 <span className={style.user__avatar} aria-hidden="true">ИИ</span>

@@ -1,4 +1,4 @@
-import { LayerGroup, Marker, Popup, MapContainer, TileLayer, useMap } from "react-leaflet";
+import { CircleMarker, LayerGroup, Marker, Popup, MapContainer, TileLayer, Tooltip, useMap, useMapEvents } from "react-leaflet";
 import L from "leaflet";
 import iconBridge from '/src/images/icon/marker-bridge.svg';
 import iconGaz from '/src/images/icon/marker-gaz.svg';
@@ -14,17 +14,27 @@ import { useEffect, useState } from "react";
 import { getBridges, getPowerlines, getPipelines, getEmbankments, getGazlines } from "../utils/api";
 
 // Компонент для центрирования карты на результатах поиска
-function MapCenter({ center, zoom }) {
+function MapCenter({ lat, lon, zoom }) {
   const map = useMap();
   useEffect(() => {
-    if (center) {
-      map.setView(center, zoom || map.getZoom());
-    }
-  }, [center, zoom, map]);
+    map.setView([lat, lon], zoom || map.getZoom());
+  }, [lat, lon, zoom, map]);
   return null;
 }
 
-const MapView = ({ visibleLayers, onMarkerClick, searchResults = [], selectedMarker }) => {
+function IncidentPointPicker({ onSelect }) {
+  useMapEvents({ click: ({ latlng }) => onSelect([latlng.lat, latlng.lng]) });
+  return null;
+}
+
+const incidentMarkerOptions = {
+  color: '#ffffff',
+  fillColor: '#E21A1A',
+  fillOpacity: 1,
+  weight: 3,
+};
+
+const MapView = ({ visibleLayers, onMarkerClick, searchResults = [], selectedMarker, incidents, incidentPoint, onIncidentPointSelect }) => {
   const [lapArray, setLapArray] = useState([]);
   const [bridgeArray, setBridgeArray] = useState([]);
   const [oilArray, setOilArray] = useState([]);
@@ -161,9 +171,7 @@ const MapView = ({ visibleLayers, onMarkerClick, searchResults = [], selectedMar
   });
 
   // Центрирование карты на первом результате поиска
-  const searchCenter = searchResults.length > 0
-    ? [searchResults[0].centroid.lat, searchResults[0].centroid.lon]
-    : null;
+  const searchCenter = searchResults[0]?.centroid;
 
   return (
     <MapContainer
@@ -175,7 +183,29 @@ const MapView = ({ visibleLayers, onMarkerClick, searchResults = [], selectedMar
         attribution='&copy; <a href="https://www.openstreetmap.org/">OpenStreetMap</a> contributors'
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
       />
-      {searchCenter && <MapCenter center={searchCenter} zoom={12} />}
+      {searchCenter && <MapCenter lat={searchCenter.lat} lon={searchCenter.lon} zoom={12} />}
+      {onIncidentPointSelect && <IncidentPointPicker onSelect={onIncidentPointSelect} />}
+      {visibleLayers.incidents && incidents.filter(({ point }) => point).map((incident) => (
+        <CircleMarker
+          key={incident.id}
+          center={incident.point}
+          pathOptions={incidentMarkerOptions}
+          radius={11}
+          interactive={!onIncidentPointSelect}
+        >
+          <Tooltip>{incident.location}{incident.kilometer && `, ${incident.kilometer}`}</Tooltip>
+          <Popup>
+            <strong>{incident.type}</strong>
+            <div>{incident.location}</div>
+            {incident.description && <div>{incident.description}</div>}
+          </Popup>
+        </CircleMarker>
+      ))}
+      {incidentPoint && (
+        <CircleMarker center={incidentPoint} radius={14} pathOptions={incidentMarkerOptions} interactive={false}>
+          <Tooltip permanent direction="top" offset={[0, -14]}>Место инцидента</Tooltip>
+        </CircleMarker>
+      )}
       {visibleLayers.bridges && (
         <LayerGroup>
           {filteredBridgeArray.map((bridge) => (
