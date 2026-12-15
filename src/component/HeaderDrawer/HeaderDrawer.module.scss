@@ -5,42 +5,85 @@
     border-radius: 0px 20px 20px 0px;
     position: fixed;
     top: 0;
-    left: 0;
+    left: -310px;
+    transition: left var(--drawer-motion);
+    height: 89px;
     z-index: 510;
+
+    &__active {
+        left: 0;
+    }
+
     display: flex;
     padding: 25px;
     justify-content: space-between;
     align-items: center;
 }
 
+.brand {
+    opacity: 0;
+    transition: opacity var(--drawer-motion);
+}
+
+.container__active .brand { opacity: 1; }
+
 .button {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 47px;
     padding: 0;
     border: none;
-    background-color: transparent;
+    color: $blue-grey;
+    background: transparent;
+    transition: color 0.2s ease;
 
-    .open, .close, .back {
-        stroke: #455D70;
-        fill: #455D70;
-        transition: stroke, fill 0.3s linear;
-        display: none;
-
-        &__active {
-            display: block;
-        }
+    svg {
+        grid-area: 1 / 1;
+        stroke: currentColor;
+        transition: opacity 0.12s ease;
     }
 
-    &:hover {
-        .open, .close, .back {
-            stroke: $bright-red;
-            fill: $bright-red;
-        }
+    .back { fill: currentColor; }
+    .hidden { opacity: 0; }
+}
+
+.container .button {
+    margin-right: -4px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.12s ease, visibility 0s 0.12s, color 0.2s ease;
+}
+
+.container__active .button {
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0.36s, 0.36s, 0s;
+}
+
+.launcher {
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    z-index: 511;
+    background: $white;
+    border-radius: 12px;
+    box-shadow: 0 3px 14px rgba($black, .12);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.08s ease, visibility 0s 0.08s, color 0.2s ease;
+
+    &__visible {
+        opacity: 1;
+        visibility: visible;
+        transition-delay: 0.42s, 0.42s, 0s;
     }
 }
 
 .sidebar {
     position: fixed;
     inset: 0 auto 0 -310px;
-    transition: left 0.5s linear;
+    transition: left var(--drawer-motion);
 
     &__active {
         left: 0;
@@ -85,9 +128,11 @@
         border-radius: 2px;
     }
 
-    &:hover {
-        color: $bright-red;
-        background-color: #f5f6f8;
+    @media (hover: hover) and (pointer: fine) {
+        &:hover:not(:focus, :active) {
+            color: $bright-red;
+            background-color: #f5f6f8;
+        }
     }
 
     &[aria-current='page'] {
@@ -101,11 +146,18 @@
 }
 
 .layers {
-    position: fixed;
-    top: 100px;
-    left: 25px;
-    z-index: 501;
+    background-color: #edf0f2;
     color: $blue-grey;
-    background-color: $white;
-    box-shadow: 0 2px 8px rgba($black, 0.15);
+    margin-top: 8px;
+    min-height: 44px;
+    font-size: 15px;
+}
+
+.sidebar, .container { max-width: 100vw; }
+.sidebar { box-shadow: 0 6px 24px rgba($black, .06); }
+.sidebar:not(.sidebar__active) { box-shadow: none; }
+
+@media (max-height: 520px) {
+    .container { height: 67px; padding: 14px 18px; }
+    .sidebar { padding: 74px 18px 14px; gap: 10px; }
 }

@@ -1,8 +1,9 @@
+import { roles } from '../utils/demo';
 import { useForm, Controller } from 'react-hook-form';
 import Brand from '../component/Brand/Brand';
 import s from './Auth.module.scss';
 
-export const Auth = () => {
+export const Auth = ({ users, onLogin }) => {
   const {
     control,
     handleSubmit,
@@ -10,8 +11,10 @@ export const Auth = () => {
     formState: { errors },
   } = useForm();
 
-  const onSubmit = () => {
-    setError('root', { message: 'Вход пока недоступен.' });
+  const onSubmit = ({ login, password }) => {
+    const account = users.find(user => user.login === login.trim() && user.status === 'Активен');
+    if (account && password === 'demo26') onLogin(account);
+    else setError('root', { message: 'Проверьте логин, демопароль и статус учётной записи.' });
   };
 
   const message = errors.login?.message || errors.password?.message || errors.root?.message;
@@ -20,7 +23,7 @@ export const Auth = () => {
     <div className={s.container}>
       <div className={s.card}>
         <div className={s.logoWrapper}>
-          <Brand />
+          <Brand compact />
         </div>
 
         <h1 className={s.title}>Вход в систему</h1>
@@ -89,7 +92,15 @@ export const Auth = () => {
         </form>
 
         <div className={s.notice}>
-          Учётные записи создаёт администратор. После 5 неудачных попыток вход блокируется на 15 минут.
+          Демо-вход · выберите роль или используйте логин из списка пользователей и пароль demo26
+        </div>
+        <div className={s.roles}>
+          {roles.map(role => {
+            const account = users.find(user => user.role === role && user.status === 'Активен');
+            return (
+              <button key={role} disabled={!account} onClick={() => onLogin(account)}>{role}</button>
+            );
+          })}
         </div>
       </div>
     </div>

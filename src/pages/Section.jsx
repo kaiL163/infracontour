@@ -1,15 +1,17 @@
-import { useState } from 'react';
+import { Outlet, useLocation } from 'react-router-dom';
 import HeaderDrawer from '../component/HeaderDrawer/HeaderDrawer';
+import { useDrawer } from '../utils/useDrawer';
 import style from './Section.module.scss';
 
-export const Section = ({ name, children }) => {
-  const [drawerType, setDrawerType] = useState('menu');
+export const Section = () => {
+  const [drawerType, setDrawerType] = useDrawer();
+  const location = useLocation();
 
   return (
     <>
       <HeaderDrawer drawerType={drawerType} onChange={setDrawerType} />
-      <main className={drawerType ? style.expanded : style.content}>
-        {children || <h1>{name}</h1>}
+      <main key={location.pathname} className={drawerType ? style.expanded : style.content}>
+        <Outlet />
       </main>
     </>
   );

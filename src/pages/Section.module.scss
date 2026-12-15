@@ -1,20 +1,17 @@
 .content {
-    min-height: 100vh;
+    min-height: 100dvh;
     box-sizing: border-box;
-    background-color: #edf0f2;
+    background: #edf0f2;
     color: $black;
-    padding: 110px 25px 25px;
+    padding: 32px 32px 40px 84px;
+    transition: padding-left var(--drawer-motion);
+    container-type: inline-size;
 
-    > h1 {
-        margin: 0;
-        font-size: 24px;
-    }
+    @media (max-width: 960px) { padding: 76px 16px 32px; }
 }
 
 .expanded {
     @extend .content;
 
-    @media (min-width: 640px) {
-        padding: 30px 25px 25px 340px;
-    }
+    @media (min-width: 961px) { padding-left: 342px; }
 }

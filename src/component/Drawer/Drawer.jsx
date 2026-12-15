@@ -14,6 +14,7 @@ import unplannedIcon from "../../images/icon/unplanned-repair.svg";
 import scheduleIcon from "../../images/icon/train-schedule.svg";
 import incidentIcon from "../../images/icon/incident-layer.svg";
 import { useState } from 'react';
+import { searchObjects } from '../../utils/mapDemo';
 
 const keysLabels = {
   'description': 'Описание',
@@ -43,23 +44,13 @@ const objectLayers = [
   { key: 'mounds', name: 'Насыпи', icon: moundIcon },
 ];
 
-const Drawer = ({ isDrawerActive, drawerType, visibleLayers, onToggleLayer, currentMarker, onSearch, searchResults, onSearchResultClick, onSearchClear, onCreateIncident }) => {
+const Drawer = ({ isDrawerActive, drawerType, visibleLayers, onToggleLayer, currentMarker, onSearchResultClick, onCreateIncident }) => {
   const [searchQuery, setSearchQuery] = useState('');
-  const handleSearch = (e) => {
-    e.preventDefault();
-    if (searchQuery.trim()) {
-      onSearch(searchQuery.trim());
-    } else {
-      onSearchClear();
-    }
-  };
+  const searchResults = searchObjects(searchQuery);
 
-  const handleSearchChange = (e) => {
-    const value = e.target.value;
-    setSearchQuery(value);
-    if (!value.trim()) {
-      onSearchClear();
-    }
+  const handleSearch = event => {
+    event.preventDefault();
+    if (searchResults.length) onSearchResultClick(searchResults[0]);
   };
 
   const getTypeLabel = (type) => {
@@ -79,7 +70,6 @@ const Drawer = ({ isDrawerActive, drawerType, visibleLayers, onToggleLayer, curr
     return typeLabels[type] || type;
   };
 
-  console.log(currentMarker);
 
   return (
     <div className="drawer">
@@ -91,11 +81,11 @@ const Drawer = ({ isDrawerActive, drawerType, visibleLayers, onToggleLayer, curr
             <div className={style.wrapper__search}>
               <form onSubmit={handleSearch} className={style.search__form}>
                 <input
-                  type="text"
+                  type="search"
                   placeholder="Станция, км или объект"
                   aria-label="Станция, км или объект"
                   value={searchQuery}
-                  onChange={handleSearchChange}
+                  onChange={event => setSearchQuery(event.target.value)}
                   className={style.search__input}
                 />
                 <button type="submit" className={style.search__button} aria-label="Поиск">
@@ -117,34 +107,25 @@ const Drawer = ({ isDrawerActive, drawerType, visibleLayers, onToggleLayer, curr
                   </svg>
                 </button>
               </form>
-              {searchResults && searchResults.length > 0 && (
+              {searchResults.length > 0 && (
                 <div className={style.search__results}>
-                  <div className={style.search__results__title}>Найдено: {searchResults.length}</div>
-                  {Array.from(new Set(searchResults.map(r => r.name))).map(uniqueName => {
-                    const resultsWithSameName = searchResults.filter(r => r.name === uniqueName);
-                    const firstResult = resultsWithSameName[0];
-
-                    return (
-                      <div
-                        key={`${firstResult.id}-${uniqueName}`}
-                        className={style.search__result__item}
-                        onClick={() => onSearchResultClick(firstResult)}
-                      >
-                        <div className={style.search__result__name}>{uniqueName}</div>
-                        <div className={style.search__result__type}>{getTypeLabel(firstResult.type)}</div>
-                        {resultsWithSameName.length > 1 && (
-                          <div className={style.search__result__count}>
-                          ({resultsWithSameName.length} варианта)
-                          </div>
-                        )}
-                      </div>
-                    );
-                  })}
+                  <div role="status" className={style.search__results__title}>Найдено: {searchResults.length}</div>
+                  {searchResults.map(result => (
+                    <button
+                      type="button"
+                      key={result.id}
+                      className={style.search__result__item}
+                      onClick={() => onSearchResultClick(result)}
+                    >
+                      <span className={style.search__result__name}>{result.name}</span>
+                      <span className={style.search__result__type}>{getTypeLabel(result.type)}</span>
+                    </button>
+                  ))}
                 </div>
               )}
-              {searchResults && searchResults.length === 0 && searchQuery && (
+              {searchResults.length === 0 && searchQuery.trim() && (
                 <div className={style.search__results}>
-                  <div className={style.search__results__empty}>Ничего не найдено</div>
+                  <div role="status" className={style.search__results__empty}>Ничего не найдено</div>
                 </div>
               )}
             </div>
@@ -185,7 +166,7 @@ const Drawer = ({ isDrawerActive, drawerType, visibleLayers, onToggleLayer, curr
           </div>
 
           <div className={style.wrapper__footer}>
-            <button type="button" className={style.button__add} onClick={onCreateIncident}>+ Создать инцидент</button>
+            {onCreateIncident && <button type="button" className={style.button__add} onClick={onCreateIncident}>+ Создать инцидент</button>}
             <Profile />
           </div>
         </div>
@@ -217,7 +198,6 @@ const Drawer = ({ isDrawerActive, drawerType, visibleLayers, onToggleLayer, curr
 
                 {Object.entries(currentMarker).map(([key, val]) => {
                   if (key in keysLabels && val) {
-                    console.log(key);
 
                     return (
                       <div className={style.marker__detail}>

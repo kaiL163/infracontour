@@ -10,17 +10,12 @@
   box-sizing: border-box;
 }
 
-html, body {
-  height: 100%;
-  overflow: hidden;
-  margin: 0;
-  padding: 0;
-}
+
 
 .card {
   display: flex;
   flex-direction: column;
-  width: 25.75rem;
+  width: 25rem;
   max-width: 100%;
   background: white;
   border-radius: 22px;
@@ -85,6 +80,8 @@ html, body {
   }
 }
 
+.error:empty { display: none; }
+
 .error {
   min-height: 1.0625rem;
   font-size: 0.75rem;
@@ -105,10 +102,6 @@ html, body {
   border-radius: 10px;
   cursor: pointer;
   transition: background-color 0.2s;
-
-  &:hover {
-    background-color: #374151;
-  }
 }
 
 .notice {
@@ -122,5 +115,21 @@ html, body {
 @media (max-width: 380px) {
   .card {
     padding: 1.5rem;
+  }
+}
+
+.roles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(136px, 1fr));
+  gap: 8px;
+  margin-top: 14px;
+
+  button {
+    background: $white;
+    border: 1px solid $light-grey;
+    color: $blue-grey;
+    font-size: 14px;
+    min-height: 42px;
+    padding: 6px;
   }
 }

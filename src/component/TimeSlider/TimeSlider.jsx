@@ -1,15 +1,15 @@
-import { demoTime } from '../../utils/mapDemo';
+import { offsetHours, zone } from '../../utils/time';
 import style from './TimeSlider.module.scss';
 
-const TimeSlider = ({ hours, onChange, expanded }) => {
-  const time = new Date(demoTime.getTime() + hours * 3600000);
+const TimeSlider = ({ now, hours, onChange, expanded }) => {
+  const time = offsetHours(now, hours);
   const label = time.toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
 
   return (
     <section className={expanded ? style.expanded : style.container} aria-label="Срез ограничений">
       <div className={style.header}>
         <label htmlFor="restriction-time">Срез ограничений</label>
-        <output title="Демонстрационное время" htmlFor="restriction-time">{label} {hours > 0 && `(+${hours} ч)`}</output>
+        <output title={zone()} htmlFor="restriction-time">{label} {hours > 0 && `(+${hours} ч)`}</output>
         <button type="button" onClick={() => onChange(0)}>Сейчас</button>
       </div>
       <input

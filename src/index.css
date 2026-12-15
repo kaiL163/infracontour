@@ -8,9 +8,7 @@
   margin: 0 !important;
 }
 
-.leaflet-control-zoom {
-  display: none;
-}
+.leaflet-container { isolation: isolate; }
 
 /* Стили для выделенных маркеров */
 .selected-marker {
@@ -34,14 +32,15 @@
 }
 
 :root {
+  --drawer-motion: 0.5s linear;
   --app-font-family: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
   font-family: var(--app-font-family);
   line-height: 1.5;
   font-weight: 400;
 
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
+  color-scheme: light;
+  color: #141414;
+  background-color: #edf0f2;
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -61,14 +60,13 @@ a {
   color: #646cff;
   text-decoration: inherit;
 }
-a:hover {
+a:not([role="button"]):hover {
   color: #535bf2;
 }
 
 body {
   margin: 0;
-  display: flex;
-  place-items: center;
+
   min-width: 320px;
   min-height: 100vh;
 }
@@ -85,33 +83,53 @@ button {
   font-size: 1em;
   font-weight: 500;
   font-family: inherit;
-  background-color: #1a1a1a;
+  background-color: white;
   cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+  appearance: none;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
-  }
+:is(button, [role="button"], a, input[type="button"], input[type="submit"], input[type="reset"]) {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    color: #213547;
-  }
+:is(button, [role="button"], a, input[type="button"], input[type="submit"], input[type="reset"]):focus {
+  outline: none;
+}
+
+:root[data-keyboard] :is(button, [role="button"], a, input[type="button"], input[type="submit"], input[type="reset"]):focus-visible {
+  outline: 2px solid #455d70;
+  outline-offset: 2px;
+}
+
+button:disabled { cursor: not-allowed; opacity: .5; }
+
+.leaflet-container a.leaflet-popup-close-button:is(:focus, :hover) {
+  color: #757575;
+}
+
+.leaflet-top.leaflet-right .leaflet-control-zoom {
+  display: grid;
+  gap: 8px;
+  margin: 8px 16px;
+  border: none;
+  box-shadow: none;
+}
+
+.leaflet-control-zoom.leaflet-bar a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: #455d70;
+  background-color: white;
+  border: none;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,.1);
+}
+
+@media (max-width: 640px) {
+  .leaflet-top.leaflet-right .leaflet-control-zoom { margin: 6px 12px; }
+  .leaflet-control-zoom.leaflet-bar a { width: 38px; height: 38px; }
 }

@@ -1,5 +1,5 @@
 import { Popup } from 'react-leaflet';
-import { demoTime } from '../utils/mapDemo';
+import { localStamp, offsetHours } from '../utils/time';
 import speedIcon from '../images/icon/speed-limit.svg';
 import windowIcon from '../images/icon/maintenance-window.svg';
 import plannedIcon from '../images/icon/planned-repair.svg';
@@ -17,14 +17,8 @@ const types = {
   incidents: ['Аварийное событие', incidentIcon, 'Событие'],
 };
 
-const formatTime = (hours) => {
-  const time = new Date(demoTime.getTime() + hours * 3600000);
-  return time.toLocaleString('ru-RU', {
-    day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit',
-  }).replace(',', '');
-};
-
-const SectionPopup = ({ name, restriction, expanded }) => {
+const SectionPopup = ({ now, name, restriction, expanded }) => {
+  const formatTime = hours => localStamp(offsetHours(now, hours));
   const [title, icon, label] = types[restriction?.layer] || ['Участок пути'];
   const rows = restriction ? [
     ['Участок', name],

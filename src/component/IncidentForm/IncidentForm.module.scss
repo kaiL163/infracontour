@@ -124,10 +124,6 @@
         &[aria-pressed='true'] {
             background-color: #e1e5e8;
         }
-
-        &:hover {
-            border-color: $blue-grey;
-        }
     }
 }
 
@@ -157,48 +153,30 @@
         border-color: $light-grey;
         background-color: $white;
         color: $blue-grey;
-
-        &:hover {
-            border-color: $blue-grey;
-        }
     }
 
     &__create {
         flex: 1;
         background-color: $bright-red;
         color: $white;
-
-        &:hover {
-            border-color: transparent;
-            background-color: #c41616;
-        }
     }
+}
+
+.validation, .error {
+    margin: 0;
+    padding: 8px 18px 0;
+    font-size: 13px;
+    color: $blue-grey;
+}
+
+.field small {
+    color: $blue-grey;
+    font-weight: 400;
+    overflow-wrap: anywhere;
 }
 
 .error {
-    margin: 0;
     color: #b51a1a;
-    font-size: 14px;
-}
-
-.notice {
-    button {
-        margin-left: 12px;
-        background: transparent;
-        color: $blue-grey;
-        padding: 0;
-    }
-
-    position: fixed;
-    right: 24px;
-    bottom: 184px;
-    z-index: 520;
-    max-width: min(390px, calc(100vw - 48px));
-    padding: 12px 16px;
-    border-radius: 10px;
-    background-color: $white;
-    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.1);
-    color: $blue-grey;
     font-size: 14px;
 }
 
@@ -218,5 +196,21 @@
 
     .actions {
         padding-bottom: 18px;
+    }
+}
+
+@media (max-width: 420px), (min-width: 681px) and (max-width: 1150px) {
+    .row { grid-template-columns: minmax(0, 1fr); }
+    .content { gap: 12px; }
+    .actions { padding-inline: 12px; }
+}
+
+@media (max-height: 480px) and (orientation: landscape) {
+    .container {
+        left: auto;
+        width: min(320px, 52vw);
+        height: auto;
+        top: 8px;
+        bottom: 8px;
     }
 }

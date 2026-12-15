@@ -38,31 +38,17 @@
         padding: 10px 18px;
         white-space: nowrap;
 
-        &:hover {
-            border-color: $bright-red;
-        }
-
         &:last-child {
             background: $bright-red;
             border-color: $bright-red;
             color: $white;
-
-            &:hover { background: #c41616; }
         }
     }
 
-    section, dialog {
+    section {
         padding: 24px;
         background: $white;
         border-radius: 20px;
-    }
-
-    dialog {
-        border: 0;
-        max-width: min(460px, 80vw);
-
-        &::backdrop { background: rgba($black, 0.3); }
-        button { margin-top: 20px; }
     }
 
     dl, dd { margin: 0; }
@@ -90,6 +76,7 @@
 }
 
 .header {
+    flex-wrap: wrap;
     justify-content: space-between;
     margin-bottom: 20px;
 }
@@ -165,9 +152,7 @@
     span { margin-left: auto; }
 }
 
-@media (max-width: 1370px) {
-    .header { flex-wrap: wrap; }
-}
+.actions { flex-wrap: wrap; }
 
 @media (max-width: 1200px) {
     .columns { grid-template-columns: minmax(0, 1fr); }

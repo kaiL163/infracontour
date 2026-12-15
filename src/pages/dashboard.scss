@@ -1,0 +1,35 @@
+.dashboard {
+    .metrics {
+        display: grid;
+        gap: 20px;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        .panel { padding: 20px; }
+        b { display: block; font-size: 32px; margin: 10px 0; font-weight: 700; }
+    }
+
+    .plot {
+        margin-top: 14px;
+        display: grid;
+        align-items: center;
+        gap: 12px;
+        grid-template-columns: 33% 1fr 30px;
+        color: $blue-grey;
+        strong { color: $black; text-align: right; }
+    }
+}
+
+@container (max-width: 860px) {
+    .dashboard .metrics { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+}
+
+@container (max-width: 500px) {
+    .dashboard {
+        .metrics {
+            .panel { padding: 12px; }
+            b { font-size: 24px; }
+            .chip { font-size: 11px; padding: 4px 6px; white-space: normal; }
+        }
+        .plot { grid-template-columns: 1fr 35px; }
+        .plot progress { grid-row: 2; grid-column: 1 / -1; }
+    }
+}

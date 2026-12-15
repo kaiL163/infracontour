@@ -1,0 +1,15 @@
+.import {
+    .dropzone {
+        display: grid;
+        justify-items: center;
+        gap: 10px;
+        padding: 26px 12px;
+        text-align: center;
+        border: 2px dashed $light-grey;
+        border-radius: 12px;
+        background: #f5f5f5;
+    }
+    label.bar { font-size: 16px; font-weight: 400; }
+    td { padding-block: 9px; font-size: 13px; }
+    .row button { padding: 8px 14px; }
+}

@@ -1,0 +1,111 @@
+.workspace.scenarios {
+    display: grid;
+    grid-template-columns: minmax(350px, 32%) minmax(0, 1fr) minmax(365px, 31%);
+    height: 100dvh;
+    gap: 0;
+    background: #edf0f2;
+
+    .ranking, .details { overflow-y: auto; scrollbar-width: thin; }
+    .ranking {
+        border-radius: 0 20px 20px 0;
+        h1 { margin-top: 12px; font-size: 20px; }
+    }
+    .scenario-map { min-height: 0; min-width: 0; }
+    .score {
+        font-size: 18px;
+        text-align: right;
+        font-weight: 700;
+        small { font-weight: 400; }
+    }
+    .option {
+        position: relative;
+        margin-block: 12px;
+        button {
+            display: grid;
+            width: 100%;
+            grid-template-columns: 28px minmax(0, 1fr) auto;
+            padding: 12px;
+            gap: 8px 10px;
+            border-radius: 14px;
+            text-align: left;
+            color: $black;
+            small { font-weight: 400; }
+        }
+        input { position: absolute; right: 12px; bottom: 12px; margin: 0; }
+    }
+    .rank {
+        background: $blue-grey;
+        border-radius: 8px;
+        width: 28px;
+        height: 28px;
+        color: white;
+        display: grid;
+        place-items: center;
+    }
+    .current {
+        .rank { background: $bright-red; }
+        .score { color: $bright-red; }
+        button { border-color: $bright-red; background: #fdecec; }
+    }
+    .stats {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 12px;
+        grid-column: 2 / -1;
+        font-size: 12px;
+        padding-right: 22px;
+    }
+    .details {
+        margin: 20px;
+        margin-left: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        font-size: 12px;
+        box-shadow: 0 6px 24px rgba($black,.1);
+        .bar { gap: 4px; }
+        .bar > div:first-child { flex: 1; }
+        .bar strong, .score { color: $bright-red; }
+        .score { font-size: 30px; }
+        h3 { margin-top: 7px; }
+        progress { height: 7px; margin-top: 7px; }
+        .actions { margin-top: auto; font-size: 14px; }
+        .primary { flex: 1; }
+    }
+    .constraint { display: flex; align-items: center; gap: 12px; }
+}
+
+.comparison {
+    > a { order: -1; margin-bottom: -12px; }
+    .chosen, th:has([aria-pressed=true]) { background: #fdecec; }
+    .panel:has(table) { padding: 8px; }
+    td, th { padding: 9px 12px; }
+    td:first-child, th:first-child { padding-left: 16px; }
+    td button.bare { font-weight: 400; color: $black; text-align: left; }
+    th button.bare { font-size: 18px; color: $black; text-align: left; }
+    th button[aria-pressed=true] small { color: $bright-red; }
+    .decision { display: flex; gap: 20px; align-items: end; flex-wrap: wrap; }
+    .decision > div:first-child { flex: 1 1 340px; }
+    .decision .actions { flex-direction: column; align-items: end; }
+}
+
+@media (max-width: 1100px) {
+    .workspace.scenarios {
+        grid-template-columns: minmax(310px, 42%) 1fr;
+        grid-template-rows: 40dvh auto;
+        height: auto;
+        .ranking { grid-row: span 2; max-height: 100dvh; position: sticky; top: 0; }
+        .details { margin: 12px; }
+    }
+}
+
+@media (max-width: 740px) {
+    .workspace.scenarios {
+        display: flex;
+        flex-direction: column;
+        .ranking { position: static; max-height: 48dvh; padding: 16px; border-radius: 0 0 16px 16px; }
+        .scenario-map { height: 34dvh; min-height: 230px; }
+        .details { padding: 16px; }
+        .stats { grid-column: 1 / -1; }
+    }
+}

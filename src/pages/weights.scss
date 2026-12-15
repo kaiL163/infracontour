@@ -1,0 +1,16 @@
+.weights {
+    output {
+        padding: 5px 10px;
+        border: 1px solid $light-grey;
+        border-radius: 8px;
+        font-weight: 600;
+    }
+
+    td, th { padding: 9px 5px; }
+    td button.bare { text-align: left; color: $black; }
+    .actions select { max-width: min(250px, 100%); }
+}
+
+@container (min-width: 901px) {
+    .weights .columns { grid-template-columns: minmax(0, .84fr) minmax(0, 1fr); }
+}

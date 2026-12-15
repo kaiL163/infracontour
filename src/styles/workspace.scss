@@ -1,0 +1,192 @@
+.workspace {
+    color: $black;
+    font-size: 14px;
+    line-height: 1.3;
+    display: grid;
+    gap: 20px;
+    grid-template-columns: minmax(0, 1fr);
+
+    *, *::before, *::after { box-sizing: border-box; }
+    h1, h2, h3, p { margin: 0; }
+    h1 { font-size: 28px; line-height: 1.25; }
+    h2 { font-size: 18px; font-weight: 600; }
+    h3 { font-size: 14px; font-weight: 600; }
+    strong, b { font-weight: 600; }
+    small, p { color: $blue-grey; }
+    small { font-size: 12px; display: block; margin-top: 3px; }
+    p { margin-top: 6px; }
+    a { color: $blue-grey; }
+    a:hover { color: $bright-red; }
+    .bar, .tools, .line, .actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+    .bar { justify-content: space-between; gap: 16px; }
+    .tools { align-items: end; }
+    .actions { justify-content: end; }
+    .panel, dialog {
+        background: $white;
+        border: 0;
+        border-radius: 20px;
+        padding: 24px;
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+    dialog {
+        width: min(460px, 94vw);
+        color: $black;
+        &::backdrop { background: rgba(15,35,50,.36); }
+    }
+    .stack { display: grid; gap: 20px; align-content: start; min-width: 0; grid-template-columns: minmax(0,1fr); }
+    .columns { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(320px, 1fr); align-items: start; gap: 20px; }
+    .pair { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+    .row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 0;
+        border-bottom: 1px solid #f0f0f0;
+        &:last-child { border-bottom: 0; padding-bottom: 0; }
+        > :last-child { margin-left: auto; }
+    }
+    .scroll { overflow-x: auto; max-width: 100%; }
+    table { text-align: left; width: 100%; border-collapse: collapse; }
+    td, th { padding: 15px 10px; white-space: nowrap; border-bottom: 1px solid #f0f0f0; }
+    tr:last-child td { border-bottom: 0; }
+    td:first-child, th:first-child { padding-left: 0; }
+    td:last-child, th:last-child { padding-right: 0; }
+    th { font-size: 12px; font-weight: 500; color: #74899c; }
+    .wrap { white-space: normal; min-width: 155px; max-width: 350px; }
+    .muted { color: $blue-grey; }
+    .note { background: #f5f5f5; color: $blue-grey; padding: 16px; border-radius: 14px; font-size: 12px; }
+    .error { color: #c41616; }
+    label { display: grid; gap: 7px; font-weight: 600; }
+    button, input:not([type=checkbox],[type=range],[type=file]), textarea, select {
+        font: inherit;
+        font-weight: 400;
+        border-radius: 8px;
+        border: 1px solid $light-grey;
+        padding: 10px 14px;
+        background: $white;
+        min-height: 40px;
+        min-width: 0;
+        max-width: 100%;
+        color: $black;
+    }
+    input, select, textarea { accent-color: $bright-red; }
+    input[type=range] { width: 100%; cursor: pointer; margin: 12px 0 0; }
+    input[type=checkbox] { width: 20px; height: 20px; accent-color: $blue-grey; cursor: pointer; }
+    textarea { width: 100%; resize: vertical; }
+    select { cursor: pointer; }
+    .tools > select { min-width: min(210px, 100%); }
+    .tools > input[type=search] { width: 360px; }
+    button {
+        font-weight: 600;
+        color: $blue-grey;
+        padding-inline: 18px;
+        &.primary { color: $white; background: $bright-red; border-color: transparent; }
+        &.secondary { background: $blue-grey; color: $white; }
+        &.bare { border: 0; background: transparent; padding: 4px; min-height: 30px; }
+    }
+    .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 10px;
+        border-radius: 24px;
+        white-space: nowrap;
+        color: $blue-grey;
+        background: #e4e8eb;
+        font-size: 12px;
+        font-weight: 500;
+        &::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+        &.green { color: #087c3d; background: #e0f6e9; }
+        &.red { color: #ce1212; background: #ffe0e0; }
+        &.orange { color: #ad4b02; background: #fff0e3; }
+        &.blue { color: #1d63c4; background: #e3eeff; }
+    }
+    progress {
+        display: block;
+        width: 100%;
+        height: 11px;
+        border: 0;
+        border-radius: 10px;
+        background: #f5f5f5;
+        overflow: hidden;
+        &::-webkit-progress-bar { background: #f5f5f5; }
+        &::-webkit-progress-value { background: var(--color, #e21a1a); border-radius: 10px; }
+        &::-moz-progress-bar { background: var(--color, #e21a1a); }
+    }
+}
+@container (max-width: 900px) {
+    .workspace .columns { grid-template-columns: minmax(0,1fr); }
+}
+@container (max-width: 600px) {
+    .workspace {
+        gap: 14px;
+        h1 { font-size: 23px; }
+        .panel { padding: 16px; border-radius: 16px; }
+        .tools > *, .tools > input[type=search] { width: 100%; }
+        .pair { grid-template-columns: minmax(0,1fr); }
+        .row { flex-wrap: wrap; }
+        .actions { justify-content: start; }
+        button { padding-inline: 12px; }
+    }
+}
+
+@container (max-width: 660px) {
+    .workspace .records {
+        display: block;
+
+        thead { display: none; }
+        tbody, tr { display: block; }
+        tr { padding: 12px 0; border-bottom: 1px solid $light-grey; }
+        tr:last-child { padding-bottom: 0; border: 0; }
+
+        td {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+            padding: 7px 0;
+            border: 0;
+            white-space: normal;
+            max-width: none;
+            min-width: 0;
+            text-align: right;
+            overflow-wrap: anywhere;
+        }
+
+        td[data-label]:not([data-label=""])::before {
+            content: attr(data-label);
+            text-align: left;
+            font-size: 12px;
+            flex: 0 0 32%;
+            color: $blue-grey;
+        }
+        td[data-label=""] { justify-content: flex-end; }
+        td:empty { display: none; }
+        .chip { white-space: normal; text-align: left; }
+    }
+
+    .workspace.comparison td:first-child, .workspace.comparison th:first-child {
+        position: sticky;
+        left: 0;
+        white-space: normal;
+        background: $white;
+        min-width: 104px;
+        max-width: 116px;
+        padding-left: 6px;
+        font-size: 12px;
+        border-right: 1px solid #eee;
+    }
+    .workspace.comparison td button.bare {
+        white-space: normal;
+        max-width: 140px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+}

@@ -1,25 +1,28 @@
+import { useMinute } from '../utils/time';
+import { useDrawer } from '../utils/useDrawer';
+import { useSession, logAction, shortName } from '../utils/demo';
 import MapView from "../component/Map";
 import HeaderDrawer from "../component/HeaderDrawer/HeaderDrawer";
 import Drawer from "../component/Drawer/Drawer";
 import IncidentForm from "../component/IncidentForm/IncidentForm";
-import incidentStyle from "../component/IncidentForm/IncidentForm.module.scss";
 import { useState, useEffect } from 'react';
-import { searchObjects } from "../utils/mapDemo";
 import { incidentsStorageKey, loadIncidents } from '../utils/incidents';
 import TimeSlider from '../component/TimeSlider/TimeSlider';
-import { Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
+import { calculate } from '../utils/scenarios';
 
 export const Home = () => {
-  const [drawerType, setDrawerType] = useState('menu');
+  const [drawerType, setDrawerType] = useDrawer();
+  const { user, create } = useSession();
   const isDrawerActive = drawerType === 'header' || drawerType === 'marker';
   const [currentMarker, setCurentMarker] = useState(null);
   const [selectedMarker, setSelectedMarker] = useState(null);
-  const [searchResults, setSearchResults] = useState([]);
   const [isIncidentFormOpen, setIsIncidentFormOpen] = useState(false);
   const [incidentPoint, setIncidentPoint] = useState(null);
-  const [incidents, setIncidents] = useState(loadIncidents);
-  const [hours, setHours] = useState(4);
-  const [incidentNotice, setIncidentNotice] = useState('');
+  const [incidents] = useState(loadIncidents);
+  const now = useMinute();
+  const [hours, setHours] = useState(0);
+  const navigate = useNavigate();
 
   const [visibleLayers, setVisibleLayers] = useState({
     speed: true,
@@ -43,13 +46,18 @@ export const Home = () => {
   };
 
   const createIncident = (incident) => {
-    const nextIncidents = [...incidents, { ...incident, id: crypto.randomUUID(), point: incidentPoint, createdAt: new Date().toISOString() }];
-    localStorage.setItem(incidentsStorageKey, JSON.stringify(nextIncidents));
-    setIncidents(nextIncidents);
-    handleToggleLayer('incidents', true);
-    setIncidentNotice(nextIncidents.at(-1).id);
-    setHours(0);
-    closeIncidentForm();
+    const current = {
+      ...incident,
+      author: shortName(user) + ', ' + user.role.toLowerCase(),
+      id: crypto.randomUUID(),
+      point: incidentPoint,
+      createdAt: new Date().toISOString(),
+    };
+    const number = incident.occurredAt.slice(0, 4) + '-' + String(143 + incidents.length).padStart(4, '0');
+    localStorage.setItem(incidentsStorageKey, JSON.stringify([...incidents, current]));
+    logAction(user, 'Создание инцидента', '№ ' + number, incident.location);
+    calculate({ ...current, number }, user);
+    navigate('/incidents/scenarios?id=' + current.id);
   };
 
   const handleToggleLayer = (layerKey, isVisible) => {
@@ -59,20 +67,12 @@ export const Home = () => {
     }));
   };
 
-  const handleSearch = (query) => {
-    setSearchResults(searchObjects(query));
-  };
-
   const handleSearchResultClick = (result) => {
     if (result.type === 'rail' && (hours < result.from || hours >= result.until)) setHours(Math.max(0, result.from));
     if (result.layer) handleToggleLayer(result.layer, true);
-    setCurentMarker(result);
+    setCurentMarker({ ...result, fromSearch: true });
     setSelectedMarker(result.id);
     setDrawerType('marker');
-  };
-
-  const handleSearchClear = () => {
-    setSearchResults([]);
   };
 
   // Очищаем выделение маркера при закрытии информационного окна
@@ -91,25 +91,23 @@ export const Home = () => {
         visibleLayers={visibleLayers}
         onToggleLayer={handleToggleLayer}
         currentMarker={currentMarker}
-        onSearch={handleSearch}
-        searchResults={searchResults}
         onSearchResultClick={handleSearchResultClick}
-        onSearchClear={handleSearchClear}
-        onCreateIncident={() => {
-          setIncidentNotice('');
+        onCreateIncident={create ? () => {
           setDrawerType(null);
           setIsIncidentFormOpen(true);
-        }}
+        } : undefined}
       />
       <MapView
+        now={now}
         expanded={Boolean(drawerType)}
         hours={hours}
         visibleLayers={visibleLayers}
-        searchResults={searchResults}
+        searchResult={drawerType === 'marker' && currentMarker?.fromSearch ? currentMarker : null}
         selectedMarker={selectedMarker}
         incidents={incidents}
         incidentPoint={incidentPoint}
         onIncidentPointSelect={isIncidentFormOpen ? setIncidentPoint : undefined}
+        onDismiss={drawerType === 'marker' ? () => setDrawerType(null) : undefined}
         onMarkerClick={(item) => {
           if (isIncidentFormOpen && item.centroid) {
             setIncidentPoint([item.centroid.lat, item.centroid.lon]);
@@ -121,16 +119,10 @@ export const Home = () => {
         }}
       />
       {!isIncidentFormOpen && (
-        <TimeSlider hours={hours} onChange={setHours} expanded={Boolean(drawerType)} />
+        <TimeSlider now={now} hours={hours} onChange={setHours} expanded={Boolean(drawerType)} />
       )}
       {isIncidentFormOpen && (
         <IncidentForm point={incidentPoint} onCancel={closeIncidentForm} onCreate={createIncident} />
-      )}
-      {incidentNotice && (
-        <div className={incidentStyle.notice} role="status">
-          Инцидент сохранён. <Link to={`/incidents?id=${incidentNotice}`}>Открыть карточку</Link>
-          <button type="button" onClick={() => setIncidentNotice('')}>Закрыть</button>
-        </div>
       )}
     </>
   )
