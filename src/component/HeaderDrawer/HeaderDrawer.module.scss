@@ -17,11 +17,6 @@
     padding: 0;
     border: none;
     background-color: transparent;
-    outline: none;
-
-    &:focus {
-        outline: none;
-    }
 
     .open, .close, .back {
         stroke: #455D70;
@@ -40,4 +35,77 @@
             fill: $bright-red;
         }
     }
+}
+
+.sidebar {
+    position: fixed;
+    inset: 0 auto 0 -310px;
+    transition: left 0.5s linear;
+
+    &__active {
+        left: 0;
+    }
+
+    z-index: 505;
+    width: 310px;
+    box-sizing: border-box;
+    padding: 100px 25px 25px;
+    border-radius: 0 20px 20px 0;
+    background-color: $white;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+}
+
+.item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.3;
+    color: $blue-grey;
+
+    &::before {
+        content: '';
+        width: 4px;
+        height: 18px;
+        border-radius: 2px;
+    }
+
+    &:hover {
+        color: $bright-red;
+        background-color: #f5f6f8;
+    }
+
+    &[aria-current='page'] {
+        color: $bright-red;
+        background-color: #fdecec;
+
+        &::before {
+            background-color: currentColor;
+        }
+    }
+}
+
+.layers {
+    position: fixed;
+    top: 100px;
+    left: 25px;
+    z-index: 501;
+    color: $blue-grey;
+    background-color: $white;
+    box-shadow: 0 2px 8px rgba($black, 0.15);
 }

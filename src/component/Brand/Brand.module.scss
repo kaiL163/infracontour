@@ -12,7 +12,26 @@
   --logo-size: 2.125rem;
   --logo-radius: 0.5625rem;
   --name-size: 1.125rem;
-  --description-size: 0.6875rem;
+  --description-size: 0.75rem;
+
+  .logo {
+    background: url('../../images/icon/brand-mark.svg') center no-repeat;
+
+    &::before {
+      content: none;
+    }
+  }
+
+  .name {
+    color: $black;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .description {
+    color: $blue-grey;
+    line-height: 1.3;
+  }
 }
 
 .logo {

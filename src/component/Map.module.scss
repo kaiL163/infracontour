@@ -1,0 +1,84 @@
+.station {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    color: $blue-grey;
+    font-size: 12px;
+    text-shadow: 0 0 3px $white, 0 0 5px $white;
+    padding: 0;
+
+    &::before {
+        display: none;
+    }
+}
+
+.object {
+    background-color: $white;
+    border-radius: 50%;
+    box-shadow: 0 1px 5px rgba($black, 0.2);
+}
+
+.picking {
+    cursor: crosshair;
+
+    :global(.leaflet-interactive),
+    :global(.leaflet-marker-icon),
+    :global(.leaflet-tooltip) {
+        pointer-events: none !important;
+    }
+}
+
+.popup {
+    :global(.leaflet-popup-content-wrapper) {
+        padding: 0;
+        border-radius: 20px;
+        box-shadow: 0 6px 24px rgba($black, 0.1);
+    }
+
+    :global(.leaflet-popup-content) {
+        margin: 0;
+    }
+
+    :global(.leaflet-popup-tip-container) {
+        display: none;
+    }
+}
+
+.card {
+    padding: 18px;
+    color: $black;
+    font-size: 14px;
+    line-height: 1.3;
+
+    h3 {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0;
+        font-size: 18px;
+        font-weight: 600;
+    }
+
+    dl, dd {
+        margin: 0;
+    }
+
+    dl > div {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 6px 0;
+        margin-top: 10px;
+        border-bottom: 1px solid #f0f0f0;
+    }
+
+    dt {
+        color: $blue-grey;
+        font-weight: 600;
+    }
+
+    dd {
+        text-align: right;
+        overflow-wrap: anywhere;
+    }
+}

@@ -1,3 +1,4 @@
+import Profile from './Profile';
 import FilterItem from '../FilterItem/FilterItem.jsx';
 import style from './Drawer.module.scss';
 import lapIcon from "../../images/icon/electro.svg";
@@ -44,23 +45,6 @@ const objectLayers = [
 
 const Drawer = ({ isDrawerActive, drawerType, visibleLayers, onToggleLayer, currentMarker, onSearch, searchResults, onSearchResultClick, onSearchClear, onCreateIncident }) => {
   const [searchQuery, setSearchQuery] = useState('');
-  const [sidebarLayers, setSidebarLayers] = useState({
-    speed: true,
-    windows: true,
-    planned: true,
-    unplanned: true,
-    schedule: false,
-    bases: true,
-  });
-
-  const handleToggleSidebarLayer = (key, isVisible) => {
-    if (key === 'incidents') {
-      onToggleLayer(key, isVisible);
-      return;
-    }
-    setSidebarLayers(prev => ({ ...prev, [key]: isVisible }));
-  };
-
   const handleSearch = (e) => {
     e.preventDefault();
     if (searchQuery.trim()) {
@@ -80,6 +64,8 @@ const Drawer = ({ isDrawerActive, drawerType, visibleLayers, onToggleLayer, curr
 
   const getTypeLabel = (type) => {
     const typeLabels = {
+      'station': 'Станция',
+      'base': 'База ВП',
       'bridge': 'Мост',
       'embankment': 'Насыпь',
       'pipeline': 'Нефтепровод',
@@ -170,8 +156,8 @@ const Drawer = ({ isDrawerActive, drawerType, visibleLayers, onToggleLayer, curr
                   imageIcon={icon}
                   name={name}
                   layerKey={key}
-                  isVisible={key === 'incidents' ? visibleLayers.incidents : sidebarLayers[key]}
-                  onToggle={handleToggleSidebarLayer}
+                  isVisible={visibleLayers[key]}
+                  onToggle={onToggleLayer}
                 />
               ))}
             </section>
@@ -182,8 +168,8 @@ const Drawer = ({ isDrawerActive, drawerType, visibleLayers, onToggleLayer, curr
                 imageIcon={baseIcon}
                 name="Базы ВП"
                 layerKey="bases"
-                isVisible={sidebarLayers.bases}
-                onToggle={handleToggleSidebarLayer}
+                isVisible={visibleLayers.bases}
+                onToggle={onToggleLayer}
               />
               {objectLayers.map(({ key, name, icon }) => (
                 <FilterItem
@@ -200,32 +186,7 @@ const Drawer = ({ isDrawerActive, drawerType, visibleLayers, onToggleLayer, curr
 
           <div className={style.wrapper__footer}>
             <button type="button" className={style.button__add} onClick={onCreateIncident}>+ Создать инцидент</button>
-            <div className={style.user}>
-              <div className={style.user__info}>
-                <span className={style.user__avatar} aria-hidden="true">ИИ</span>
-                <div>
-                  <div className={style.user__text}>Иванов И. И.</div>
-                  <div className={style.user__role}>Диспетчер</div>
-                </div>
-              </div>
-              <a className={style.link} href="#" aria-label="Выйти">
-                <svg
-                  className={style.link__logOut}
-                  width="25"
-                  height="25"
-                  viewBox="0 0 25 25"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M15.5 4.50098H5.5V18.501C5.5 19.0314 5.71071 19.5401 6.08579 19.9152C6.46086 20.2903 6.96957 20.501 7.5 20.501H15.5M16.5 15.501L19.5 12.501M19.5 12.501L16.5 9.50098M19.5 12.501H9.5"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </a>
-            </div>
+            <Profile />
           </div>
         </div>
 

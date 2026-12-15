@@ -1,0 +1,20 @@
+.content {
+    min-height: 100vh;
+    box-sizing: border-box;
+    background-color: #edf0f2;
+    color: $black;
+    padding: 110px 25px 25px;
+
+    > h1 {
+        margin: 0;
+        font-size: 24px;
+    }
+}
+
+.expanded {
+    @extend .content;
+
+    @media (min-width: 640px) {
+        padding: 30px 25px 25px 340px;
+    }
+}
